@@ -112,7 +112,6 @@ void checkout_cart(const char* Cid){
 
 	//送禮
 	int spend=total;
-	int give_gift=0;  //紀錄是否送過禮
 	int gcost=0;   //禮物成本
 	int gsubcost=0;
 
@@ -124,11 +123,11 @@ void checkout_cart(const char* Cid){
 		while(pgift!=NULL && (pgift->price==-1 || pgift->batch_head==NULL) ){   //找第一個有價格和庫存的商品
 			pgift=pgift->next;
 		}
-		if(pgift==NULL && give_gift==0){
+		if(pgift==NULL){
 			printf("GIFT none\n");
 			break;
 		}
-		else if(pgift==NULL && give_gift==1){
+		if(pgift==NULL){
 			printf("GIFT_SHORT %d\n",spend/1000);
 			break;
 		}
