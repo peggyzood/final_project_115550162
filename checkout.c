@@ -162,7 +162,7 @@ void checkout_cart(const char* Cid){
 
 	printf("PROFIT %d\n",total-cost-gcost);
 
-	revenue+=total;cogs+=cost,giftcost+=gcost;
+	revenue+=total;cogs+=cost;giftcost+=gcost;
 
 	close_cart(&carts[current_cart]);
 
