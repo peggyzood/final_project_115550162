@@ -112,6 +112,7 @@ void checkout_cart(const char* Cid){
 
 	//送禮
 	int spend=total;
+	int give_gift=0;  //紀錄是否送過禮
 	int gcost=0;   //禮物成本
 	int gsubcost=0;
 
@@ -124,10 +125,9 @@ void checkout_cart(const char* Cid){
 			pgift=pgift->next;
 		}
 		if(pgift==NULL){
-			printf("GIFT none\n");
-			break;
-		}
-		if(pgift==NULL){
+			if(give_gift==0){
+				printf("GIFT none\n");
+			}
 			printf("GIFT_SHORT %d\n",spend/1000);
 			break;
 		}
